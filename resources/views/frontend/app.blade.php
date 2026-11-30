@@ -7,8 +7,15 @@
     <meta name="description" content="@yield('meta_description', 'Book Boston Express Cab')">
     <meta name='robots' content='index, follow' />
 
+    @php
+        $canonicalRoot = app()->environment('production') 
+            ? 'https://bostonexpresscab.com' 
+            : rtrim(request()->getSchemeAndHttpHost(), '/');
+        $canonicalPath = request()->path() === '/' ? '' : '/' . trim(request()->path(), '/');
+        $canonicalUrl = $canonicalRoot . $canonicalPath;
+    @endphp
     <meta property="og:type" content="website">
-    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:url" content="{{ $canonicalUrl }}">
     <meta property="og:title" content="@yield('title', 'Boston Express Cab')">
     <meta property="og:description" content="@yield('meta_description', 'Book Boston Express Cab for reliable transfers.')">
     <meta property="og:image" content="@yield('og_image', asset('images/Boston Express Cab Logo.png'))">
@@ -36,7 +43,7 @@
     <!-- End Google Tag Manager -->
 
     <meta name="google-site-verification" content="7KCLc8w_vDk2W_R7z-hXAcRRscV47KSUv2V0lislJgQ" />
-    <link rel="canonical" href="{{ rtrim(request()->url(), '/') }}">
+    <link rel="canonical" href="{{ $canonicalUrl }}">
     <link rel="icon" type="image/png" href="{{ asset('images/Boston Express Cab Logo.png') }}">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
