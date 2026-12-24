@@ -8,14 +8,14 @@
             "@context" => "https://schema.org",
             "@type" => "TaxiService",
             "name" => "Logan Airport Pick Up - Find Your Driver Quickly and Easily",
-            "url" => url()->current().'/',
+            "url" => url()->current(),
             "image" => asset('images/cab7.png'),
             "description" => "Landing at Logan Airport? No worries! This guide shows exactly where to meet your driver for a stress-free pick up at each Terminal and Boston South.",
-            "telephone" => "617-230-6362",
-            "priceRange" => "$$",
             "provider" => [
                 "@type" => "LocalBusiness",
                 "name" => "Boston Express Cab",
+                "telephone" => "617-230-6362",
+                "priceRange" => "$$",
                 "address" => [
                     "@type" => "PostalAddress",
                     "addressLocality" => "Boston",
@@ -27,10 +27,6 @@
                 ["@type" => "City", "name" => "Boston"],
                 ["@type" => "Airport", "name" => "Logan International Airport"],
                 ["@type" => "City", "name" => "Cambridge"]
-            ],
-            "author" => [
-                "@type" => "Person",
-                "name" => "Omar Khan"
             ]
         ];
     @endphp

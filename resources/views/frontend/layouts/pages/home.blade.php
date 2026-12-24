@@ -9,25 +9,25 @@
             "@context" => "https://schema.org",
             "@type" => "WebPage",
             "name" => "Boston Express Cab - Logan Airport Car and Taxi Service",
-            "url" => url()->current() .'/',
-            "logo" => asset('images/Boston Express Cab Logo.png'),
+            "url" => url()->current(),
             "description" => "Enjoy punctual, comfortable airport transfers with Boston Express Cab. Our professional drivers ensure a seamless journey to Logan Airport.",
-            "telephone" => "617-230-6362",
-            "priceRange" => "$$",
-            "provider" => [
+            "mainEntity" => [
                 "@type" => "LocalBusiness",
                 "name" => "Boston Express Cab",
+                "logo" => asset('images/Boston Express Cab Logo.png'),
+                "telephone" => "617-230-6362",
+                "priceRange" => "$$",
                 "address" => [
                     "@type" => "PostalAddress",
                     "addressLocality" => "Boston",
                     "addressRegion" => "MA",
                     "addressCountry" => "US"
+                ],
+                "areaServed" => [
+                    ["@type" => "City", "name" => "Boston"],
+                    ["@type" => "Airport", "name" => "Logan International Airport"],
+                    ["@type" => "City", "name" => "Cambridge"]
                 ]
-            ],
-            "areaServed" => [
-                ["@type" => "City", "name" => "Boston"],
-                ["@type" => "Airport", "name" => "Logan International Airport"],
-                ["@type" => "City", "name" => "Cambridge"]
             ],
             "author" => [
                 "@type" => "Person",
@@ -35,8 +35,6 @@
             ]
         ];
     @endphp
-
-@section('schema')
 <script type="application/ld+json">
     {!! json_encode($schemaData, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
 </script>

@@ -17,26 +17,28 @@
         $schemaData = [
             "@context" => "https://schema.org",
             "@type" => "Article",
-            "name" => "$blog->meta_title",
-            "url" => url()->current() .'/',
+            "headline" => $blog->meta_title ?: $blog->title,
+            "name" => $blog->meta_title ?: $blog->title,
+            "url" => url()->current(),
             "image" => asset('storage/' . $blog->thumbnail),
-            "description" => "$blog->meta_description",
-            "telephone" => "617-230-6362",
-            "priceRange" => "$$",
-            "provider" => [
+            "description" => $blog->meta_description,
+            "publisher" => [
                 "@type" => "LocalBusiness",
                 "name" => "Boston Express Cab",
+                "logo" => asset('images/Boston Express Cab Logo.png'),
+                "telephone" => "617-230-6362",
+                "priceRange" => "$$",
                 "address" => [
                     "@type" => "PostalAddress",
                     "addressLocality" => "Boston",
                     "addressRegion" => "MA",
                     "addressCountry" => "US"
+                ],
+                "areaServed" => [
+                    ["@type" => "City", "name" => "Boston"],
+                    ["@type" => "Airport", "name" => "Logan International Airport"],
+                    ["@type" => "City", "name" => "Cambridge"]
                 ]
-            ],
-            "areaServed" => [
-                ["@type" => "City", "name" => "Boston"],
-                ["@type" => "Airport", "name" => "Logan International Airport"],
-                ["@type" => "City", "name" => "Cambridge"]
             ],
             "author" => [
                 "@type" => "Person",
@@ -44,8 +46,6 @@
             ]
         ];
     @endphp
-
-@section('schema')
 <script type="application/ld+json">
     {!! json_encode($schemaData, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
 </script>

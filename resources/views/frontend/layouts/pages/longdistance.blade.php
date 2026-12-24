@@ -7,25 +7,25 @@
             "@context" => "https://schema.org",
             "@type" => "WebPage",
             "name" => "Long Distance Car Service",
-            "url" => url()->current() .'/',
+            "url" => url()->current(),
             "image" => asset('images/cab8.png'),
             "description" => "At Boston Express Cab, we pride ourselves on offering reliable and comfortable long distance car services from Logan Airport to several major cities.",
-            "telephone" => "617-230-6362",
-            "priceRange" => "$$",
-            "provider" => [
+            "mainEntity" => [
                 "@type" => "LocalBusiness",
                 "name" => "Boston Express Cab",
+                "telephone" => "617-230-6362",
+                "priceRange" => "$$",
                 "address" => [
                     "@type" => "PostalAddress",
                     "addressLocality" => "Boston",
                     "addressRegion" => "MA",
                     "addressCountry" => "US"
+                ],
+                "areaServed" => [
+                    ["@type" => "City", "name" => "Boston"],
+                    ["@type" => "Airport", "name" => "Logan International Airport"],
+                    ["@type" => "City", "name" => "Cambridge"]
                 ]
-            ],
-            "areaServed" => [
-                ["@type" => "City", "name" => "Boston"],
-                ["@type" => "Airport", "name" => "Logan International Airport"],
-                ["@type" => "City", "name" => "Cambridge"]
             ],
             "author" => [
                 "@type" => "Person",
@@ -33,8 +33,6 @@
             ]
         ];
     @endphp
-
-@section('schema')
 <script type="application/ld+json">
     {!! json_encode($schemaData, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
 </script>
