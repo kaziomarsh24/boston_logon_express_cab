@@ -277,7 +277,7 @@
                     <div class="p-3 bg-light rounded">
                         <i class="fas fa-envelope fa-lg mb-2 text-primary"></i>
                         <br>
-                        <a href="mailto:info@bostonexpresscab.com">info@bostonexpresscab.com</a>
+                        <a href="mailto:bostonexpresscab24@gmail.com">bostonexpresscab24@gmail.com</a>
                     </div>
                 </div>
             </div>

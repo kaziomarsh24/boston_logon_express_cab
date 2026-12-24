@@ -163,9 +163,7 @@
             </div>
         </div>
         <p style="line-height: 1.6; color: #ddd;">
-            Welcome to Boston Express Cab, your premier transportation provider for the Greater Boston area and
-            beyond.Since 2019, we’ve proudly served Medford, MA, and surrounding regions, offering a diverse fleet of
-            vehicles and exceptional service to cater to your diverse needs.
+            Welcome to Boston Express Cab, your premier transportation provider for the Greater Boston area and beyond.
         </p>
     </div>
 

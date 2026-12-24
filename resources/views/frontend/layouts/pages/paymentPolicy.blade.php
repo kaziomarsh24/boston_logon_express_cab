@@ -260,7 +260,7 @@
                 <div class="col-md-6 mb-3">
                     <div class="p-4 bg-light rounded">
                         <i class="fas fa-envelope fa-lg mb-2 text-primary"></i><br>
-                        <a href="mailto:info@bostonexpresscab.com">info@bostonexpresscab.com</a>
+                        <a href="mailto:bostonexpresscab24@gmail.com">bostonexpresscab24@gmail.com</a>
                     </div>
                 </div>
             </div>
