@@ -240,6 +240,42 @@
     .form-header h2, .form-header h3 { margin: 0; font-size: 1.2rem; font-weight: 700; color: #000; }
     .form-header p { margin: 0; font-size: 0.75rem; opacity: 0.8; color: #000; }
 
+    /* --- SWAP LOCATIONS BUTTON --- */
+    .locations-swap-wrap {
+        position: relative;
+    }
+    .swap-locations-btn {
+        position: absolute;
+        right: 36px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 1.5px solid #f5d042;
+        background: #1c1c1c;
+        color: #f5d042;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.78rem;
+        cursor: pointer;
+        z-index: 6;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+        transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .swap-locations-btn:hover {
+        background: #f5d042;
+        color: #111111;
+        border-color: #f5d042;
+    }
+    .swap-locations-btn svg {
+        transition: transform 0.25s ease;
+    }
+    .swap-locations-btn.is-rotated svg {
+        transform: rotate(180deg);
+    }
+
     /* ICONS */
     .input-group-text { width: 38px; justify-content: center; background: #2d3833; color: #FFD700; border: 1px solid #2d3833; height: 40px; transition: border-color 0.2s ease, color 0.2s ease; }
 
@@ -488,13 +524,20 @@
                             </div>
 
                             {{-- LOCATIONS --}}
-                            <div class="mb-2">
-                                <div id="fromLocation"></div>
-                                <div id="fromError" class="field-error-msg"></div>
-                            </div>
-                            <div class="mb-2">
-                                <div id="toLocation"></div>
-                                <div id="toError" class="field-error-msg"></div>
+                            <div class="locations-swap-wrap mb-2">
+                                <div class="mb-2">
+                                    <div id="fromLocation"></div>
+                                    <div id="fromError" class="field-error-msg"></div>
+                                </div>
+                                <button type="button" id="swapLocationsBtn" class="swap-locations-btn" title="Swap pickup &amp; drop-off" aria-label="Swap pickup and drop-off locations">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/>
+                                    </svg>
+                                </button>
+                                <div>
+                                    <div id="toLocation"></div>
+                                    <div id="toError" class="field-error-msg"></div>
+                                </div>
                             </div>
 
                             {{-- PASSENGERS --}}
@@ -775,6 +818,54 @@
             if (sel.value) sel.dispatchEvent(new Event('change'));
         }
         document.querySelectorAll('input[name="tripType"]').forEach(r => r.addEventListener('change', window.updateTrip));
+
+        // Swap pickup & drop-off locations cleanly without losing typed addresses
+        const swapBtn = document.getElementById("swapLocationsBtn");
+        if (swapBtn) {
+            swapBtn.addEventListener("click", () => {
+                swapBtn.classList.toggle("is-rotated");
+                const checked = document.querySelector('input[name="tripType"]:checked');
+                const mode = checked ? checked.value : 'fromAirport';
+
+                if (mode === 'fromAirport') {
+                    const oldAirport = fromLoc.querySelector('select[name="from_airport"]')?.value || '';
+                    const oldAddress = toLoc.querySelector('input[name="to_address"]')?.value || '';
+                    const toRadio = document.getElementById('type_to');
+                    if (toRadio) toRadio.checked = true;
+                    window.updateTrip();
+                    const newAddr = fromLoc.querySelector('input[name="from_address"]');
+                    const newSel = toLoc.querySelector('select[name="to_airport"]');
+                    if (newAddr) newAddr.value = oldAddress;
+                    if (newSel && oldAirport) {
+                        newSel.value = oldAirport;
+                        newSel.dispatchEvent(new Event('change'));
+                    }
+                } else if (mode === 'toAirport') {
+                    const oldAddress = fromLoc.querySelector('input[name="from_address"]')?.value || '';
+                    const oldAirport = toLoc.querySelector('select[name="to_airport"]')?.value || '';
+                    const fromRadio = document.getElementById('type_from');
+                    if (fromRadio) fromRadio.checked = true;
+                    window.updateTrip();
+                    const newSel = fromLoc.querySelector('select[name="from_airport"]');
+                    const newAddr = toLoc.querySelector('input[name="to_address"]');
+                    if (newSel && oldAirport) {
+                        newSel.value = oldAirport;
+                        newSel.dispatchEvent(new Event('change'));
+                    }
+                    if (newAddr) newAddr.value = oldAddress;
+                } else {
+                    const f = fromLoc.querySelector('input[name="from_address"]');
+                    const t = toLoc.querySelector('input[name="to_address"]');
+                    if (f && t) {
+                        const tmp = f.value;
+                        f.value = t.value;
+                        t.value = tmp;
+                    }
+                }
+                clearFieldError(null, "fromError");
+                clearFieldError(null, "toError");
+            });
+        }
 
         const timeSelect = document.getElementById("time");
         for (let h = 0; h < 24; h++) {
@@ -1081,7 +1172,6 @@
 </script>
 
 {{-- GOOGLE MAPS API (Loaded LAST to ensure initMap is defined) --}}
-{{-- <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB8jlhc5ZRDUU1SHHpxuwFh4dM0Ggq4n2Q&libraries=places&loading=async&callback=initMap" async defer></script> --}}
 <script
     src="https://maps.googleapis.com/maps/api/js?key={{ config('services.google_maps.key') }}&libraries=places&loading=async&callback=initMap"
     async

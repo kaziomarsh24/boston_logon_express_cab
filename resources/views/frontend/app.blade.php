@@ -49,21 +49,110 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>[x-cloak] { display: none !important; }</style>
+    <style>
+        [x-cloak] { display: none !important; }
+        .mobile-quick-bar {
+            display: none;
+        }
+        @media (max-width: 767px) {
+            body.has-mobile-bar {
+                padding-bottom: 66px;
+            }
+            .mobile-quick-bar {
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 1030;
+                display: flex;
+                gap: 10px;
+                padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+                background: #ffffff;
+                border-top: 1px solid #e2e8f0;
+                box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.12);
+            }
+            .mobile-quick-bar a {
+                flex: 1;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                padding: 10px 12px;
+                border-radius: 999px;
+                font-size: 0.9rem;
+                font-weight: 700;
+                text-decoration: none;
+                white-space: nowrap;
+            }
+            .mobile-quick-bar .mqb-call {
+                background: #f1f5f9;
+                color: #0f172a;
+                border: 1px solid #cbd5e1;
+            }
+            .mobile-quick-bar .mqb-book {
+                background: #0056b3;
+                color: #ffffff;
+            }
+        }
+    </style>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
 
     @include("frontend.layouts.css.style")
 
 </head>
-<body>
+<body class="{{ !request()->routeIs('step2', 'step3', 'step4') ? 'has-mobile-bar' : '' }}">
     @include("frontend.layouts.includes.header")
     @yield('content')
     @include("frontend.layouts.includes.footer")
+    @if(!request()->routeIs('step2', 'step3', 'step4'))
+        <nav class="mobile-quick-bar" aria-label="Quick actions">
+            <a href="tel:+16172306362" class="mqb-call">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i> Call Now
+            </a>
+            <a href="{{ route('reservation') }}" class="mqb-book" id="mobileBookRideBtn">
+                <i class="fa-solid fa-taxi" aria-hidden="true"></i> Book Ride
+            </a>
+        </nav>
+    @endif
     <script>
         function toggleMenu() {
             const menu = document.getElementById('navMenu');
             menu.classList.toggle('active');
         }
+        (function () {
+            const bookBtn = document.getElementById('mobileBookRideBtn');
+            if (bookBtn) {
+                bookBtn.addEventListener('click', function (e) {
+                    const form = document.getElementById('reservationForm');
+                    if (form) {
+                        e.preventDefault();
+                        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            }
+            const prefetched = new Set();
+            function prefetch(url) {
+                if (!url || prefetched.has(url)) return;
+                prefetched.add(url);
+                const link = document.createElement('link');
+                link.rel = 'prefetch';
+                link.href = url;
+                document.head.appendChild(link);
+            }
+            function maybePrefetch(e) {
+                const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+                if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+                const href = a.getAttribute('href') || '';
+                if (!href || href.startsWith('#') || href.startsWith('tel:') || href.startsWith('mailto:') || href.startsWith('javascript:')) return;
+                try {
+                    const u = new URL(a.href, location.origin);
+                    if (u.origin !== location.origin || u.search || /\/step[234](\/|$)/.test(u.pathname) || u.pathname === location.pathname) return;
+                    prefetch(u.href);
+                } catch (_) {}
+            }
+            document.addEventListener('pointerenter', maybePrefetch, { capture: true, passive: true });
+            document.addEventListener('touchstart', maybePrefetch, { capture: true, passive: true });
+        })();
     </script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <!-- Google Tag Manager (noscript) -->

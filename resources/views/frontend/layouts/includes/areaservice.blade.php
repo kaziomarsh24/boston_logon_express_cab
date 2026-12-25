@@ -30,6 +30,69 @@
         border-radius: 2px;
     }
 
+    /* --- CITY SEARCH BOX --- */
+    .city-search-wrap {
+        max-width: 440px;
+        margin: -26px auto 34px;
+        position: relative;
+    }
+
+    .city-search-wrap .search-icon {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #64748b;
+        font-size: 0.9rem;
+        pointer-events: none;
+    }
+
+    .city-search-input {
+        width: 100%;
+        padding: 11px 40px 11px 42px;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 50px;
+        font-size: 0.95rem;
+        background: #fff;
+        color: #1e293b;
+        outline: none;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .city-search-input:focus {
+        border-color: #0056b3;
+        box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.14);
+    }
+
+    .city-search-clear {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        border: none;
+        background: #e2e8f0;
+        color: #475569;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        font-size: 0.75rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+
+    .city-search-empty {
+        text-align: center;
+        padding: 28px 16px;
+        color: #475569;
+        background: #fff;
+        border-radius: 10px;
+        border: 1px dashed #cbd5e1;
+        margin-top: 8px;
+    }
+
     /* --- CITIES GRID --- */
     .cities-grid {
         display: grid;
@@ -159,12 +222,46 @@
         }
     }
 </style>
-<section class="cities-section">
+<section class="cities-section" x-data="{
+    citySearch: '',
+    matchCount: {{ $cities->count() }},
+    filterCities() {
+        const q = this.citySearch.trim().toLowerCase();
+        const links = this.$refs.grid ? this.$refs.grid.querySelectorAll('a.city-link') : [];
+        let n = 0;
+        links.forEach(el => {
+            const ok = !q || (el.dataset.city || '').includes(q);
+            el.style.display = ok ? '' : 'none';
+            if (ok) n++;
+        });
+        this.matchCount = n;
+    }
+}">
     <div class="container">
         <h2 class="custom-title">Popular Cities We Serve</h2>
-        <div class="cities-grid">
+        @if ($cities->count() > 4)
+            <div class="city-search-wrap">
+                <i class="fas fa-search search-icon" aria-hidden="true"></i>
+                <input type="text"
+                    inputmode="search"
+                    class="city-search-input"
+                    x-model="citySearch"
+                    @input="filterCities()"
+                    placeholder="Search city or route (e.g. Cambridge, Logan)..."
+                    aria-label="Search cities we serve">
+                <button type="button"
+                    class="city-search-clear"
+                    x-show="citySearch"
+                    x-cloak
+                    @click="citySearch = ''; filterCities();"
+                    aria-label="Clear city search">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+        @endif
+        <div class="cities-grid" x-ref="grid">
             @foreach ($cities as $city)
-                <a href="{{ route('dynamic.route', $city->url) }}" class="city-link">
+                <a href="{{ route('dynamic.route', $city->url) }}" class="city-link" data-city="{{ strtolower($city->name) }}">
                     <div class="city-card">
                         <div class="icon-box">
                             <i class="fas fa-map-marker-alt"></i>
@@ -173,6 +270,10 @@
                     </div>
                 </a>
             @endforeach
+        </div>
+        <div class="city-search-empty" x-show="matchCount === 0" x-cloak>
+            No matching city found for "<strong x-text="citySearch"></strong>".
+            <button type="button" class="btn btn-sm btn-link p-0 ms-1" @click="citySearch = ''; filterCities();">Show all</button>
         </div>
         @if ($cities->count() >= 8)
             <div class="btn-wrapper">
