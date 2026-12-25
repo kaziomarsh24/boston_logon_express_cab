@@ -218,6 +218,6 @@
     </div>
     <div
         style="background: #000; padding: 20px; text-align: center; font-size: 0.9rem; color: #777; border-top: 1px solid #222;">
-        Copyright © {{ date('Y') }}. Logan Airport Taxi All Rights Reserved | Designed by: Virtual Click USA
+        Copyright © {{ date('Y') }}. Boston Express Cab All Rights Reserved | Designed by: Virtual Click USA
     </div>
 </footer>
