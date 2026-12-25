@@ -49,6 +49,8 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>[x-cloak] { display: none !important; }</style>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
 
     @include("frontend.layouts.css.style")
 
@@ -83,8 +85,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         @if(session('notify') && session('notify')['type'] == 'error')
             Swal.fire({
-                title: 'Payment Failed',
-                text: "{{ session('notify')['message'] }}",
+                title: @json(session('notify')['title'] ?? 'Oops!'),
+                text: @json(session('notify')['message'] ?? 'Something went wrong. Please try again.'),
                 icon: 'error',
                 confirmButtonColor: '#d33'
             });

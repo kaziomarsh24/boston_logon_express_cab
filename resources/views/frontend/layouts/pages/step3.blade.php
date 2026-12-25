@@ -271,7 +271,7 @@
                         <div class="col-md-6">
                             <label class="form-label">Passenger Phone <span class="text-req">*</span></label>
                             <div style="display: flex;">
-                                <select class="form-select" style="width: 100px; border-radius: 6px 0 0 6px; background:#F3F4F6;">
+                                <select class="form-select" style="width: 128px; flex-shrink: 0; white-space: nowrap; border-radius: 6px 0 0 6px; background:#F3F4F6;">
                                     <option>USA (+1)</option>
                                 </select>
                                 <input type="tel" class="form-control" name="phone_number" value="{{ request('phone_number') }}" required style="border-radius: 0 6px 6px 0; border-left: 0;">
