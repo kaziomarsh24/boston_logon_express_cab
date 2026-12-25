@@ -237,7 +237,7 @@
         text-align: center;
         border-radius: 10px 10px 0 0;
     }
-    .form-header h3 { margin: 0; font-size: 1.2rem; font-weight: 700; color: #000; }
+    .form-header h2, .form-header h3 { margin: 0; font-size: 1.2rem; font-weight: 700; color: #000; }
     .form-header p { margin: 0; font-size: 0.75rem; opacity: 0.8; color: #000; }
 
     /* ICONS */
@@ -437,7 +437,7 @@
             <div class="col-lg-5 form-column mb-4 mb-lg-0">
                 <div class="reservation-card" id="floatingCard">
                     <div class="form-header">
-                        <h3>Booking Reservation</h3>
+                        <h2>Booking Reservation</h2>
                         <p>Instant EMAIL Confirmation</p>
                     </div>
 
@@ -456,14 +456,14 @@
                                 <div class="col-6">
                                     <div class="input-group" id="dateGroup">
                                         <span class="input-group-text"><i class="fas fa-calendar-alt"></i></span>
-                                        <input type="text" id="date" name="date" class="form-control flatpickr-input" placeholder="Date" readonly required>
+                                        <input type="text" id="date" name="date" aria-label="Pickup Date" class="form-control flatpickr-input" placeholder="Date" readonly required>
                                     </div>
                                     <div id="dateError" class="field-error-msg"></div>
                                 </div>
                                 <div class="col-6">
                                     <div class="input-group" id="timeGroup">
                                         <span class="input-group-text"><i class="fas fa-clock"></i></span>
-                                        <select id="time" name="time" class="form-select" required>
+                                        <select id="time" name="time" aria-label="Pickup Time" class="form-select" required>
                                             <option value="">Time</option>
                                         </select>
                                     </div>
@@ -503,7 +503,7 @@
                                     <span class="mini-label">Adults (6+)</span>
                                     <div class="input-group" id="adultsGroup">
                                         <span class="input-group-text"><i class="fas fa-users"></i></span>
-                                        <select name="adults" id="adults" class="form-select" required>
+                                        <select name="adults" id="adults" aria-label="Number of Adults" class="form-select" required>
                                             <option value="">Select</option>
                                             @for ($i = 1; $i <= 12; $i++) <option value="{{ $i }}">{{ $i }}</option> @endfor
                                         </select>
@@ -514,7 +514,7 @@
                                     <span class="mini-label">Children (&lt;7)</span>
                                     <div class="input-group">
                                         <span class="input-group-text"><i class="fas fa-child"></i></span>
-                                        <select name="children" id="children" class="form-select">
+                                        <select name="children" id="children" aria-label="Number of Children" class="form-select">
                                             <option value="">0</option>
                                             @for ($i = 1; $i <= 4; $i++) <option value="{{ $i }}">{{ $i }}</option> @endfor
                                         </select>
@@ -528,7 +528,7 @@
                                     <span class="mini-label">Luggage</span>
                                     <div class="input-group" id="luggageGroup">
                                         <span class="input-group-text"><i class="fas fa-suitcase"></i></span>
-                                        <select name="luggage" id="luggage" class="form-select" required>
+                                        <select name="luggage" id="luggage" aria-label="Number of Luggage" class="form-select" required>
                                             <option value="">Select</option>
                                             @for ($i = 0; $i <= 12; $i++) <option value="{{ $i }}">{{ $i }}</option> @endfor
                                         </select>
@@ -539,7 +539,7 @@
                                     <span class="mini-label">Child Seats</span>
                                     <div class="input-group" id="childSeatsGroup">
                                         <span class="input-group-text"><i class="fas fa-chair"></i></span>
-                                        <select name="seats_dummy" id="childSeatsTrigger" class="form-select">
+                                        <select name="seats_dummy" id="childSeatsTrigger" aria-label="Number of Child Seats" class="form-select">
                                             <option value="0">None</option>
                                             @for ($i = 1; $i <= 4; $i++) <option value="{{ $i }}">{{ $i }}</option> @endfor
                                         </select>
@@ -730,7 +730,7 @@
             .catch(() => { window.updateTrip(); });
 
         function buildAirportSelect(name) {
-            let html = `<select name="${name}" class="form-select" required><option value="">Select Airport</option>`;
+            let html = `<select name="${name}" id="${name}" aria-label="${name === 'from_airport' ? 'Pickup Airport' : 'Drop-Off Airport'}" class="form-select" required><option value="">Select Airport</option>`;
             airports.forEach(airport => {
                 let isSelected = (airport.name.trim() === "Boston Logan International Airport") ? "selected" : "";
                 html += `<option value="${airport.id}" data-address="${airport.address}" ${isSelected}>${airport.name}</option>`;
@@ -745,17 +745,17 @@
             const t = tEl.value;
             if (t === 'fromAirport') {
                 fromLoc.innerHTML = buildAirportSelect("from_airport");
-                toLoc.innerHTML = `<input type="text" name="to_address" id="toAddress" class="form-control" placeholder="Drop Off Address" required>`;
+                toLoc.innerHTML = `<input type="text" name="to_address" id="toAddress" aria-label="Drop Off Address" class="form-control" placeholder="Drop Off Address" required>`;
                 initAutocomplete("toAddress");
                 attachAirportSelectEvent("from_airport", "fromAddress");
             } else if (t === 'toAirport') {
-                fromLoc.innerHTML = `<input type="text" name="from_address" id="fromAddress" class="form-control" placeholder="Pick Up Address" required>`;
+                fromLoc.innerHTML = `<input type="text" name="from_address" id="fromAddress" aria-label="Pick Up Address" class="form-control" placeholder="Pick Up Address" required>`;
                 toLoc.innerHTML = buildAirportSelect("to_airport");
                 initAutocomplete("fromAddress");
                 attachAirportSelectEvent("to_airport", "toAddress");
             } else {
-                fromLoc.innerHTML = `<input type="text" name="from_address" id="fromAddress" class="form-control" placeholder="Pick Up Address" required>`;
-                toLoc.innerHTML = `<input type="text" name="to_address" id="toAddress" class="form-control" placeholder="Drop Off Address" required>`;
+                fromLoc.innerHTML = `<input type="text" name="from_address" id="fromAddress" aria-label="Pick Up Address" class="form-control" placeholder="Pick Up Address" required>`;
+                toLoc.innerHTML = `<input type="text" name="to_address" id="toAddress" aria-label="Drop Off Address" class="form-control" placeholder="Drop Off Address" required>`;
                 initAutocomplete("fromAddress");
                 initAutocomplete("toAddress");
             }

@@ -88,8 +88,9 @@
         color: #333;
         margin: 0;
         line-height: 1.3;
-        word-wrap: break-word; /* বড় শব্দ হলে ভেঙে দেবে */
-        word-break: break-all; /* অতিরিক্ত বড় টেক্সট হলে ফোর্সড ব্রেক করবে */
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        word-break: normal;
         flex: 1; /* নাম যাতে আইকনের পাশের পুরো জায়গা পায় */
         display: -webkit-box;
         -webkit-line-clamp: 2; /* ৩ লাইনের বেশি হলে ডট ডট (...) দেখাবে */
@@ -106,17 +107,18 @@
     .show-more-btn {
         display: inline-block;
         padding: 12px 35px;
-        border: 2px solid #007bff;
+        background: #ffffff;
+        border: 2px solid #0056b3;
         border-radius: 50px;
-        color: #007bff;
+        color: #0056b3;
         font-weight: 700;
         text-decoration: none;
         transition: 0.3s;
     }
 
     .show-more-btn:hover {
-        background: #007bff;
-        color: #fff;
+        background: #0056b3;
+        color: #ffffff;
     }
 
     /* --- RESPONSIVE BREAKPOINTS --- */

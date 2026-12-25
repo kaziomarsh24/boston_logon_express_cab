@@ -172,7 +172,7 @@
     <div class="footer-grid">
         <div class="footer-col">
             <h3>Contact Information</h3>
-            <div class="contact-item"><i class="fa-solid fa-location-dot"></i> <span>870 Main St, Woburn, MA</span>
+            <div class="contact-item"><i class="fa-solid fa-location-dot"></i> <span>870 Main St, Woburn, MA 01801</span>
             </div>
             <div class="contact-item"><i class="fa-solid fa-phone"></i> <span>617-230-6362</span></div>
             <div class="contact-item"><i class="fa-solid fa-envelope"></i> <span>bostonexpresscab24@gmail.com</span>
@@ -192,6 +192,7 @@
             <ul style="color: #bbb; line-height: 2;">
                 <li><a href="{{ route('about') }}">About</a></li>
                 <li><a href="{{ route('payment.policy') }}">Payment Policy</a></li>
+                <li><a href="{{ route('privacy.policy') }}">Privacy Policy</a></li>
                 <li><a href="{{ route('blogs') }}">Blogs</a></li>
                 <li><a href="{{ route('term.conditions') }}">Terms And Conditions</a></li>
             </ul>
@@ -200,17 +201,18 @@
             <h3>Social Network</h3>
             <div class="social-icons">
                 <a href="https://www.facebook.com/bostonexpresscab1" class="social-icon" target="_blank"
-                    rel="noopener noreferrer">
-                    <i class="fa-brands fa-facebook-f"></i>
+                    rel="noopener noreferrer" aria-label="Boston Express Cab on Facebook">
+                    <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
                 </a>
 
-                <a href="https://x.com/bostonexprsscab" class="social-icon" target="_blank" rel="noopener noreferrer">
-                    <i class="fa-brands fa-twitter"></i>
+                <a href="https://x.com/bostonexprsscab" class="social-icon" target="_blank" rel="noopener noreferrer"
+                    aria-label="Boston Express Cab on X (Twitter)">
+                    <i class="fa-brands fa-twitter" aria-hidden="true"></i>
                 </a>
 
                 <a href="https://www.linkedin.com/company/boston-express-cab/" class="social-icon" target="_blank"
-                    rel="noopener noreferrer">
-                    <i class="fa-brands fa-linkedin-in"></i>
+                    rel="noopener noreferrer" aria-label="Boston Express Cab on LinkedIn">
+                    <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
                 </a>
             </div>
 
