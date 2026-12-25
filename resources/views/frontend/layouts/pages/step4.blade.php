@@ -213,11 +213,11 @@
                 <div class="col-lg-8">
                     <div class="payment-toggles">
                         <div class="toggle-card active" onclick="selectPayment('cash')" id="box-cash">
-                            <div class="t-center-text">1$ for reservation</div>
+                            <div class="t-center-text">$1 for reservation</div>
                         </div>
                         <div class="toggle-card" onclick="selectPayment('deposit')" id="box-deposit">
                             <div class="t-price">${{ number_format($cashFare, 2) }}</div>
-                            <div class="t-sub">1$ for reservation</div>
+                            <div class="t-sub">$1 for reservation</div>
                             <button type="button" class="card-btn btn-blue-card">Pay Cash</button>
                         </div>
                         <div class="toggle-card" onclick="selectPayment('card')" id="box-card">
@@ -293,7 +293,7 @@
 
                         <div class="sidebar-header"><h3 class="sidebar-title">Booking Details</h3></div>
                         <table class="summary-table">
-                            <tr><td>Service</td><td>:</td><td>{{ request('tripType') == 'fromAirport' ? 'Ride From Airport' : ucfirst(request('tripType')) }}</td></tr>
+                            <tr><td>Service</td><td>:</td><td>{{ request('tripType') == 'fromAirport' ? 'From Airport' : (request('tripType') == 'toAirport' ? 'To Airport' : 'Door-to-Door') }}</td></tr>
                             <tr><td>Date</td><td>:</td><td>{{ $formattedDate }}</td></tr>
                             <tr><td>Time</td><td>:</td><td>{{ $formattedTime }}</td></tr>
                             <tr><td>Pickup</td><td>:</td><td>{{ Str::limit(request('pickup'), 20) }}</td></tr>

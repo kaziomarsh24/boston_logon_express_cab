@@ -599,21 +599,24 @@
     .s2-modal-backdrop {
         position: fixed;
         inset: 0;
-        background: rgba(15, 23, 42, 0.62);
-        backdrop-filter: blur(3px);
-        z-index: 9999;
+        background: rgba(15, 23, 42, 0.78);
+        z-index: 10050;
         display: flex;
         align-items: center;
         justify-content: center;
         padding: 16px;
     }
     .s2-modal {
-        background: #ffffff;
+        background: #ffffff !important;
+        opacity: 1 !important;
+        position: relative;
+        z-index: 10051;
         border-radius: 16px;
         width: 100%;
         max-width: 480px;
-        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
-        overflow: hidden;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
     }
     .s2-modal-head {
         background: #0f172a;
@@ -652,6 +655,7 @@
         .s2-cars-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 991px) {
+        body { padding-bottom: 78px !important; }
         .s2-grid { grid-template-columns: 1fr; }
         .s2-sidebar-sticky { position: static; }
         .s2-mobile-more-btn { display: block; }
@@ -708,7 +712,8 @@
         assetBase: @js($assetBase),
         fallbackImg: @js($fallbackImg)
      })"
-     @keydown.escape.window="featureModal = null">
+     @keydown.escape.window="featureModal = null"
+     @pageshow.window="submitting = false">
 
     {{-- STEPPER --}}
     <nav class="s2-stepper" aria-label="Booking progress">
@@ -899,6 +904,12 @@
                     <div class="s2-card" id="routeMapCard">
                         <div class="s2-card-head">
                             <h3><i class="fas fa-route me-2"></i>Probable Route Map</h3>
+                            <a href="https://www.google.com/maps/dir/?api=1&origin={{ urlencode($pickup) }}&destination={{ urlencode($dropoff) }}&travelmode=driving"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               style="color:#FFD700; font-size:0.74rem; font-weight:700; text-decoration:none;">
+                                <i class="fas fa-up-right-from-square me-1"></i>Full Map
+                            </a>
                         </div>
                         <div id="step2RouteMap" class="s2-map-box"></div>
                     </div>
@@ -907,7 +918,9 @@
                     <div class="s2-card">
                         <div class="s2-card-head">
                             <h3><i class="fas fa-receipt me-2"></i>Booking Details</h3>
-                            <a href="{{ route('home') }}" class="s2-btn-change">
+                            <a href="{{ route('home') }}"
+                               @click.prevent="window.history.length > 1 ? window.history.back() : (window.location.href = '{{ route('home') }}')"
+                               class="s2-btn-change">
                                 <i class="fas fa-pen me-1"></i>Change
                             </a>
                         </div>
@@ -1039,9 +1052,8 @@
     <div class="s2-modal-backdrop"
          x-show="featureModal !== null"
          x-cloak
-         x-transition.opacity
          @click.self="featureModal = null">
-        <div class="s2-modal" role="dialog" aria-modal="true" x-show="featureModal !== null" x-transition.scale.95>
+        <div class="s2-modal" role="dialog" aria-modal="true" x-show="featureModal !== null">
             <div class="s2-modal-head">
                 <h4 x-text="featureModal ? displayName(featureModal) : ''"></h4>
                 <button type="button" class="s2-modal-close" @click="featureModal = null" aria-label="Close">&times;</button>
@@ -1166,7 +1178,7 @@
                 center: { lat: 42.3601, lng: -71.0589 },
                 mapTypeControl: false,
                 streetViewControl: false,
-                fullscreenControl: false
+                fullscreenControl: true
             });
             const directionsService = new google.maps.DirectionsService();
             const directionsRenderer = new google.maps.DirectionsRenderer({

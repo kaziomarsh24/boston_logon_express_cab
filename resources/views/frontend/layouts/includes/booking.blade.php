@@ -53,11 +53,14 @@
         appearance: none !important;
         -webkit-appearance: none !important;
         -moz-appearance: none !important;
-        padding-right: 32px !important;
+        padding-right: 30px !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23FFD700' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") !important;
         background-repeat: no-repeat !important;
-        background-position: right 10px center !important;
-        background-size: 14px 14px !important;
+        background-position: right 9px center !important;
+        background-size: 13px 13px !important;
     }
 
     .reservation-card .form-select option {
@@ -393,10 +396,26 @@
 
         .trip-card {
             padding: 8px 2px;
-            font-size: 0.6rem;
+            font-size: 0.65rem;
             flex-direction: row;
             gap: 4px;
             white-space: nowrap;
+        }
+    }
+    @media (max-width: 575px) {
+        .reservation-card .input-group-text {
+            width: 32px;
+            font-size: 0.82rem;
+        }
+        .reservation-card .form-control,
+        .reservation-card .form-select {
+            font-size: 0.82rem;
+            padding-left: 8px !important;
+        }
+        .reservation-card .form-select {
+            padding-right: 24px !important;
+            background-position: right 6px center !important;
+            background-size: 12px 12px !important;
         }
     }
 </style>
@@ -437,7 +456,7 @@
                                 <div class="col-6">
                                     <div class="input-group" id="dateGroup">
                                         <span class="input-group-text"><i class="fas fa-calendar-alt"></i></span>
-                                        <input type="text" id="date" name="date" class="form-control flatpickr-input" placeholder="Pickup Date" readonly required>
+                                        <input type="text" id="date" name="date" class="form-control flatpickr-input" placeholder="Date" readonly required>
                                     </div>
                                     <div id="dateError" class="field-error-msg"></div>
                                 </div>
@@ -445,7 +464,7 @@
                                     <div class="input-group" id="timeGroup">
                                         <span class="input-group-text"><i class="fas fa-clock"></i></span>
                                         <select id="time" name="time" class="form-select" required>
-                                            <option value="">Pickup Time</option>
+                                            <option value="">Time</option>
                                         </select>
                                     </div>
                                     <div id="timeError" class="field-error-msg"></div>
@@ -936,6 +955,15 @@
             if (errorBanner) errorBanner.classList.remove("visible");
         }));
 
+        // Reset button if user returns via browser Back button (bfcache)
+        window.addEventListener("pageshow", () => {
+            if (submitBtn && submitText) {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove("is-loading");
+                submitText.textContent = "Get Fare & Reserve";
+            }
+        });
+
         const form = document.getElementById("reservationForm");
         form.addEventListener("submit", function(e) {
             e.preventDefault();
@@ -992,6 +1020,15 @@
                         firstInvalid.focus({ preventScroll: true });
                     }
                 }
+                return;
+            }
+
+            // Max passenger check (largest vehicle holds 12)
+            const totalPaxSubmit = (parseInt(adultsSelect.value) || 0) + (parseInt(childrenSelect.value) || 0);
+            if (totalPaxSubmit > 12) {
+                setFieldError(adultsSelect, "adultsError", 'Max 12 passengers online. For groups call <a href="tel:+16172306362">617-230-6362</a>.', "adultsGroup");
+                showBanner(`Total passengers (${totalPaxSubmit}) exceeds the maximum limit of 12.`);
+                adultsSelect.focus();
                 return;
             }
 
