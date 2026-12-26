@@ -17,6 +17,7 @@
     $fare = request('fare', []);
     $tripType = request('trip_type') ?? request('tripType') ?? 'fromAirport';
     $isAirportTrip = in_array($tripType, ['fromAirport', 'toAirport'], true);
+    $isFlightRequired = $tripType === 'fromAirport';
     $serviceLabel = $tripType === 'fromAirport'
         ? 'From Airport'
         : ($tripType === 'toAirport' ? 'To Airport' : 'Door-to-Door');
@@ -370,7 +371,7 @@
 
 <div class="s3-page"
      x-data="step3App({
-        isAirportTrip: {{ $isAirportTrip ? 'true' : 'false' }},
+        isFlightRequired: {{ $isFlightRequired ? 'true' : 'false' }},
         initialTraveler: @js(request('is_traveler', 'yes'))
      })"
      @pageshow.window="submitting = false">
@@ -471,7 +472,7 @@
 
                             @if($isAirportTrip)
                                 <div class="col-md-6">
-                                    <label class="s3-label" for="airline_name">Airline Name <span class="s3-req">*</span></label>
+                                    <label class="s3-label" for="airline_name">Airline Name @if($isFlightRequired)<span class="s3-req">*</span>@else<span class="text-muted fw-normal">(Optional)</span>@endif</label>
                                     <input type="text" id="airline_name" name="airline_name" class="s3-input"
                                            :class="{ 'is-invalid': errors.airline_name }"
                                            value="{{ request('airline_name') }}"
@@ -481,7 +482,7 @@
                                 </div>
 
                                 <div class="col-md-6">
-                                    <label class="s3-label" for="flight_number">Flight No. <span class="s3-req">*</span></label>
+                                    <label class="s3-label" for="flight_number">Flight No. @if($isFlightRequired)<span class="s3-req">*</span>@else<span class="text-muted fw-normal">(Optional)</span>@endif</label>
                                     <input type="text" id="flight_number" name="flight_number" class="s3-input"
                                            :class="{ 'is-invalid': errors.flight_number }"
                                            value="{{ request('flight_number') }}"
@@ -635,7 +636,7 @@
 <script>
     function step3App(config) {
         return {
-            isAirportTrip: Boolean(config.isAirportTrip),
+            isFlightRequired: Boolean(config.isFlightRequired),
             isTraveler: config.initialTraveler === 'no' ? 'no' : 'yes',
             errors: {},
             banner: '',
@@ -673,7 +674,7 @@
                     fail('passenger_email', 'Please enter a valid email address.', 'Valid Email');
                 }
 
-                if (this.isAirportTrip) {
+                if (this.isFlightRequired) {
                     if (!(formEl.airline_name?.value || '').trim()) {
                         fail('airline_name', 'Please enter your airline name.', 'Airline Name');
                     }
