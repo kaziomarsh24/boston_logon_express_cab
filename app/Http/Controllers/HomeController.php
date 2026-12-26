@@ -153,9 +153,17 @@ class HomeController extends Controller
             if (($data['status'] ?? null) === 'OK' && ($data['rows'][0]['elements'][0]['status'] ?? null) === 'OK') {
                 $distanceMiles = round($data['rows'][0]['elements'][0]['distance']['value'] * 0.000621371, 2);
             } else {
-                // Log error or handle gracefully
-                // \Log::error('Google Maps Error', $data);
-                return redirect()->back()->with('notify', ['type' => 'error', 'message' => 'Could not calculate distance. Please check address.']);
+                \Illuminate\Support\Facades\Log::warning('Google Maps Distance Matrix Error', [
+                    'status' => $data['status'] ?? null,
+                    'error' => $data['error_message'] ?? null,
+                    'origin' => $origin,
+                    'destination' => $destination,
+                ]);
+                return redirect()->back()->withInput()->with('notify', [
+                    'type' => 'error',
+                    'title' => 'Address Check Failed',
+                    'message' => 'Could not calculate distance. Please select a valid address from the dropdown suggestions and try again.',
+                ]);
             }
 
             // ---------------------------------------------------

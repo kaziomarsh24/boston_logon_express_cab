@@ -168,7 +168,7 @@
             <h2 class="section-header"><i class="fas fa-map-marked-alt"></i> Service Overview & Booking</h2>
 
             <h5 class="font-weight-bold">Where We Serve</h5>
-            <p>We provide transportation services to and from <strong>Logan International Airport</strong>, Cape Cod, Boston, nearby towns, and parts of Southern New Hampshire. rides that begin or end outside that zone may incur an additional fee.</p>
+            <p>We provide transportation services to and from <strong>Logan International Airport</strong>, Cape Cod, Boston, nearby towns, and parts of Southern New Hampshire. Rides that begin or end outside that zone may incur an additional fee.</p>
 
             <h5 class="font-weight-bold mt-4">Booking & Confirmation</h5>
             <p>You can book by:</p>

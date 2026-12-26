@@ -62,8 +62,8 @@
 
         /* --- 2. HEADER & NAVIGATION --- */
         header {
-            background: rgba(255, 255, 255, 0.98);
-            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            background: #ffffff;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.06);
             padding: 15px 0;
             position: sticky;
             top: 0;
@@ -236,7 +236,7 @@
         .blog-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; display: block; color: var(--text-dark); line-height: 1.4; }
         .blog-excerpt { font-size: 0.9rem; color: var(--text-light); margin-bottom: 15px; }
         .read-more { font-size: 0.8rem; color: var(--brand-blue); font-weight: bold; text-transform: uppercase; }
-        .blog-date { font-size: 0.8rem; color: #999; margin-top: 15px; display: block; border-top: 1px solid #eee; padding-top: 10px; }
+        .blog-date { font-size: 0.8rem; color: #999; display: block; }
 
         /* --- 9. FOOTER --- */
         footer { background-color: #111; color: #ccc; padding-top: 80px; }

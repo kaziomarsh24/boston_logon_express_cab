@@ -75,14 +75,17 @@
                 <div class="col-left">
                     <div class="contact-info-section">
                         <h2>Contact Us</h2>
-                        <a href="tel:+18573319544" class="contact-link">
-                            <i class="fas fa-phone-alt"></i> <span>Phone: +617-230-6362</span>
+                        <div class="contact-link" style="cursor:default;">
+                            <i class="fas fa-location-dot"></i> <span>870 Main St, Woburn, MA 01801</span>
+                        </div>
+                        <a href="tel:+16172306362" class="contact-link">
+                            <i class="fas fa-phone-alt"></i> <span>Phone: +1 617-230-6362</span>
                         </a>
                         <a href="mailto:bostonexpresscab24@gmail.com" class="contact-link">
                             <i class="far fa-envelope"></i> <span>Email: bostonexpresscab24@gmail.com</span>
                         </a>
-                        <a href="https://wa.me/18573319544" target="_blank" class="contact-link">
-                            <i class="fab fa-whatsapp"></i> <span>WhatsApp: 617-230-6362</span>
+                        <a href="https://wa.me/16172306362" target="_blank" rel="noopener noreferrer" class="contact-link">
+                            <i class="fab fa-whatsapp"></i> <span>WhatsApp: +1 617-230-6362</span>
                         </a>
                     </div>
                 </div>

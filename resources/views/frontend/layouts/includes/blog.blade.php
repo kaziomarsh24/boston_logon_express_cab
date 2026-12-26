@@ -68,7 +68,7 @@
                         </a>
 
                         <p class="blog-excerpt">
-                            {{ Str::limit(strip_tags($blog->content), 100) }}
+                            {{ Str::words(trim(strip_tags($blog->content)), 18, '...') }}
                         </p>
 
                         <div class="blog-footer">
