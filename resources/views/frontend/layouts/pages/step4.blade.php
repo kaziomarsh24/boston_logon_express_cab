@@ -318,6 +318,7 @@
                             @if(($fare['front_seat_fee'] ?? 0) > 0) <tr><td>Front Seat</td><td>:</td><td>${{ number_format($fare['front_seat_fee'], 2) }}</td></tr> @endif
                             @if(($fare['extra_luggage_fee'] ?? 0) > 0) <tr><td>Ex. Luggage</td><td>:</td><td>${{ number_format($fare['extra_luggage_fee'], 2) }}</td></tr> @endif
                             @if(($fare['toll_fee'] ?? 0) > 0) <tr><td>Toll Fee</td><td>:</td><td>${{ number_format($fare['toll_fee'], 2) }}</td></tr> @endif
+                            @if(($fare['extra_charges'] ?? 0) > 0) <tr><td>Area Surcharge</td><td>:</td><td>${{ number_format($fare['extra_charges'], 2) }}</td></tr> @endif
 
                             <tr><td colspan="3"><hr style="border-top:1px dashed #D97706; margin:10px 0;"></td></tr>
 

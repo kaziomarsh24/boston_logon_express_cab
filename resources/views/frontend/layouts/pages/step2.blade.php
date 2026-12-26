@@ -774,6 +774,10 @@
             <input type="hidden" name="fare[front_seat_fee]" :value="selected.front_seat_fee">
             <input type="hidden" name="fare[extra_charges]" :value="selected.extra_charges">
             <input type="hidden" name="fare[toll_fee]" :value="selected.toll_fee">
+            @foreach(($extra_charge_details ?? []) as $i => $ec)
+                <input type="hidden" name="extra_charge_details[{{ $i }}][name]" value="{{ $ec['name'] ?? '' }}">
+                <input type="hidden" name="extra_charge_details[{{ $i }}][amount]" value="{{ $ec['amount'] ?? 0 }}">
+            @endforeach
 
             <div class="s2-grid">
                 {{-- LEFT SIDEBAR: Selected Vehicle & Pricing + Map + Trip Details --}}
