@@ -17,6 +17,41 @@ class Booking extends Model implements Eventable
         'pickup_date'          => 'date',
     ];
 
+    public function pickupDateTime(): ?Carbon
+    {
+        if (! $this->pickup_date) {
+            return null;
+        }
+
+        $time = trim((string) ($this->pickup_time ?: '00:00'));
+
+        try {
+            return Carbon::parse($this->pickup_date->format('Y-m-d') . ' ' . $time, 'America/New_York');
+        } catch (\Throwable) {
+            return Carbon::parse($this->pickup_date->format('Y-m-d') . ' 00:00', 'America/New_York');
+        }
+    }
+
+    public function getScheduleStatusAttribute(): string
+    {
+        if (in_array($this->status, ['cancelled', 'failed'], true)) {
+            return '—';
+        }
+
+        $pickup = $this->pickupDateTime();
+        if (! $pickup) {
+            return '—';
+        }
+
+        $now = Carbon::now('America/New_York');
+
+        if ($pickup->gt($now)) {
+            return $pickup->isSameDay($now) ? 'Today' : 'Upcoming';
+        }
+
+        return 'Past';
+    }
+
     public function toCalendarEvent(): CalendarEvent
     {
         $startDateTime = Carbon::parse($this->pickup_date->format('Y-m-d') . ' ' . $this->pickup_time);
